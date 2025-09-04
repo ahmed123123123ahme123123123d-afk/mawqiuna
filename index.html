@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقارك - المنصة العقارية الرائدة</title>
+<meta name="description" content="اكتشف أفضل العقارات في العالم مع منصتنا المتطورة التي توفر تجربة مستخدم فريدة وخدمات متكاملة">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #e74c3c;
+  --accent-color: #3498db;
+  --light-color: #ecf0f1;
+  --dark-color: #2c3e50;
+  --gradient: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+* {margin:0;padding:0;box-sizing:border-box;font-family:Tahoma, sans-serif;}
+body {background:#f8f9fa;color:#333;line-height:1.6;}
+a {text-decoration:none;}
+.container {width:90%;max-width:1200px;margin:auto;}
+header {background:var(--gradient);color:#fff;padding:1rem 0;position:sticky;top:0;z-index:1000;}
+.header-content {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+.logo {font-size:1.8rem;font-weight:bold;display:flex;align-items:center;cursor:pointer;}
+.logo i {margin-left:10px;color:var(--secondary-color);}
+nav ul {display:flex;list-style:none;gap:15px;}
+nav ul li a {color:#fff;padding:8px 12px;border-radius:4px;transition:.3s;}
+nav ul li a:hover {background:rgba(255,255,255,0.1);color:var(--secondary-color);}
+.user-menu {display:flex;gap:10px;}
+.btn {padding:10px 20px;border:none;border-radius:6px;cursor:pointer;transition:.3s;}
+.btn-primary {background:var(--secondary-color);color:#fff;}
+.btn-primary:hover {background:#c0392b;}
+.btn-outline {border:1px solid #fff;background:transparent;color:#fff;}
+.btn-outline:hover {background:#fff;color:var(--primary-color);}
+/* Hero */
+.hero {background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;height:100vh;display:flex;align-items:center;text-align:center;color:#fff;}
+.hero h1 {font-size:3rem;margin-bottom:20px;}
+.hero p {font-size:1.3rem;margin-bottom:30px;}
+.search-bar {display:flex;background:#fff;border-radius:50px;overflow:hidden;max-width:600px;margin:auto;}
+.search-bar input {flex:1;padding:12px;border:none;outline:none;}
+.search-bar button {background:var(--secondary-color);color:#fff;border:none;padding:12px 20px;cursor:pointer;}
+/* Section */
+.section-title {text-align:center;margin:60px 0 30px;position:relative;color:var(--primary-color);}
+.section-title::after {content:"";width:80px;height:4px;background:var(--gradient);position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);}
+/* Properties */
+.properties-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.property-card {background:#fff;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.1);overflow:hidden;transition:.3s;}
+.property-card:hover {transform:translateY(-5px);}
+.property-img {width:100%;height:200px;object-fit:cover;}
+.property-details {padding:20px;}
+.property-price {color:var(--secondary-color);font-weight:bold;font-size:1.2rem;}
+.property-location {color:#666;font-size:.9rem;margin:10px 0;}
+/* Pricing */
+.pricing {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.pricing-card {background:#fff;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.1);overflow:hidden;transition:.3s;}
+.pricing-card:hover {transform:translateY(-5px);}
+.pricing-header {background:var(--gradient);color:#fff;text-align:center;padding:20px;}
+.pricing-price {font-size:2rem;font-weight:bold;}
+.pricing-features {padding:20px;}
+.pricing-features li {margin:10px 0;}
+.pricing-action {text-align:center;padding:20px;}
+/* App section */
+.app-section {background:var(--gradient);color:#fff;text-align:center;padding:60px 20px;}
+.app-buttons {display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.app-btn {background:#fff;color:var(--primary-color);padding:10px 20px;border-radius:8px;display:flex;align-items:center;gap:10px;}
+.app-btn:hover {background:#f0f0f0;}
+/* Contact */
+.contact {padding:60px 20px;background:#f9f9f9;}
+.contact-content {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.contact-form input,.contact-form textarea {width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:6px;}
+.contact-form button {width:100%;}
+.contact-info p {margin:10px 0;}
+/* Footer */
+footer {background:var(--dark-color);color:#fff;padding:40px 20px;}
+.footer-content {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.social-icons {display:flex;gap:10px;margin-top:10px;}
+.social-icons a {background:rgba(255,255,255,.1);padding:10px;border-radius:50%;color:#fff;transition:.3s;}
+.social-icons a:hover {background:var(--secondary-color);}
+footer a {color:#fff;}
+footer a:hover {color:var(--secondary-color);}
+.newsletter-text {color:#fff;margin-bottom:10px;}
+.copyright {text-align:center;margin-top:20px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;}
+/* Popups */
+.modal {display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:2000;}
+.modal-content {background:#fff;padding:20px;border-radius:8px;width:90%;max-width:400px;position:relative;}
+.close {position:absolute;top:10px;left:10px;cursor:pointer;color:#333;}
+/* Back to top */
+#backToTop {display:none;position:fixed;bottom:20px;left:20px;background:var(--secondary-color);color:#fff;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;z-index:3000;}
+#backToTop:hover {background:#c0392b;}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-content">
+    <div class="logo"><i class="fas fa-home"></i> عقارك</div>
+    <nav>
+      <ul>
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#properties">العقارات</a></li>
+        <li><a href="#pricing">الباقات</a></li>
+        <li><a href="#app">الخدمات</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </nav>
+    <div class="user-menu">
+      <button class="btn btn-outline" id="loginBtn">تسجيل الدخول</button>
+      <button class="btn btn-primary" id="registerBtn">إنشاء حساب</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="container">
+    <h1>ابحث عن منزل أحلامك بسهولة</h1>
+    <p>منصة عقارات متكاملة توفر أفضل الخيارات حول العالم</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="ابحث عن عقار، مدينة أو منطقة...">
+      <button onclick="searchProperty()"><i class="fas fa-search"></i> بحث متقدم</button>
+    </div>
+  </div>
+</section>
+
+<section id="properties">
+  <h2 class="section-title">عقارات مميزة</h2>
+  <div class="container properties-grid">
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=800&q=80" class="property-img">
+      <div class="property-details"><h3>فيلا فاخرة للبيع</h3><div class="property-price">1,250,000 ريال</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض</div></div>
+    </div>
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" class="property-img">
+      <div class="property-details"><h3>شقة سكنية</h3><div class="property-price">45,000 ريال/سنة</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> جدة</div></div>
+    </div>
+    <div class="property-card"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80" class="property-img"><div class="property-details"><h3>أرض سكنية</h3><div class="property-price">600,000 ريال</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> الرياض</div></div></div>
+    <div class="property-card"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" class="property-img"><div class="property-details"><h3>شقة فاخرة</h3><div class="property-price">150,000 ريال</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> الدمام</div></div></div>
+    <div class="property-card"><img src="https://images.unsplash.com/photo-1599427303058-f04cbcf4756f?auto=format&fit=crop&w=800&q=80" class="property-img"><div class="property-details"><h3>شقة مفروشة</h3><div class="property-price">80,000 ريال</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> مكة</div></div></div>
+    <div class="property-card"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" class="property-img"><div class="property-details"><h3>فيلا جديدة</h3><div class="property-price">2,000,000 ريال</div><div class="property-location"><i class="fas fa-map-marker-alt"></i> المدينة</div></div></div>
+  </div>
+</section>
+
+<!-- باقاتنا المميزة -->
+<section class="container" id="pricing">
+  <h2 class="section-title animateanimated animatefadeIn">باقاتنا المميزة</h2>
+  <p style="text-align: center; margin-bottom: 3rem; color: #666;" class="animateanimated animatefadeIn">اختر الباقة المناسبة لك واستمتع بمزايا حصرية</p>
+  <div class="pricing">
+    <div class="pricing-card animateanimated animatefadeIn">
+      <div class="pricing-header">
+        <h3 class="pricing-name">الباقة الأساسية</h3>
+        <div class="pricing-price"><span class="price">100</span><span class="currency">$</span></div>
+        <p>مناسبة للأفراد</p>
+      </div>
+      <div class="pricing-features">
+        <ul>
+          <li><i class="fas fa-check"></i> رفع 5 إعلانات</li>
+          <li><i class="fas fa-check"></i> ظهور عادي في الموقع</li>
+          <li><i class="fas fa-check"></i> صلاحية 30 يوم</li>
+          <li><i class="fas fa-check"></i> دعم فني أساسي</li>
+          <li><i class="fas fa-times" style="color:#ccc;"></i> ظهور في الصفحة الرئيسية</li>
+          <li><i class="fas fa-times" style="color:#ccc;"></i> إعلان مميز</li>
+        </ul>
+      </div>
+      <div class="pricing-action"><button class="btn btn-primary choose-plan">اختر الباقة</button></div>
+    </div>
+    <div class="pricing-card popular animateanimated animatefadeIn">
+      <div class="pricing-header">
+        <h3 class="pricing-name">الباقة المتوسطة</h3>
+        <div class="pricing-price"><span class="price">200</span><span class="currency">$</span></div>
+        <p>مناسبة للوسطاء</p>
+      </div>
+      <div class="pricing-features">
+        <ul>
+          <li><i class="fas fa-check"></i> رفع 15 إعلان</li>
+          <li><i class="fas fa-check"></i> ظهور متقدم في الموقع</li>
+          <li><i class="fas fa-check"></i> صلاحية 60 يوم</li>
+          <li><i class="fas fa-check"></i> دعم فني متقدم</li>
+          <li><i class="fas fa-check"></i> ظهور في الصفحة الرئيسية</li>
+          <li><i class="fas fa-times" style="color:#ccc;"></i> إعلان مميز</li>
+        </ul>
+      </div>
+      <div class="pricing-action"><button class="btn btn-primary choose-plan">اختر الباقة</button></div>
+    </div>
+    <div class="pricing-card animateanimated animatefadeIn">
+      <div class="pricing-header">
+        <h3 class="pricing-name">الباقة المميزة</h3>
+        <div class="pricing-price"><span class="price">500</span><span class="currency">$</span></div>
+        <p>مناسبة للشركات</p>
+      </div>
+      <div class="pricing-features">
+        <ul>
+          <li><i class="fas fa-check"></i> رفع إعلانات غير محدودة</li>
+          <li><i class="fas fa-check"></i> ظهور في أعلى الصفحات</li>
+          <li><i class="fas fa-check"></i> صلاحية 90 يوم</li>
+          <li><i class="fas fa-check"></i> دعم فني على مدار الساعة</li>
+          <li><i class="fas fa-check"></i> ظهور دائم في الصفحة الرئيسية</li>
+          <li><i class="fas fa-check"></i> إعلان مميز مع شعار</li>
+        </ul>
+      </div>
+      <div class="pricing-action"><button class="btn btn-primary choose-plan">اختر الباقة</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="app" class="app-section">
+  <div class="container">
+    <h2>حمل تطبيق عقارك الآن</h2>
+    <p>استمتع بتجربة أفضل على هاتفك</p>
+    <div class="app-buttons">
+      <a href="https://apple.com" class="app-btn"><i class="fab fa-apple"></i> App Store</a>
+      <a href="https://play.google.com" class="app-btn"><i class="fab fa-google-play"></i> Google Play</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">اتصل بنا</h2>
+  <div class="container contact-content">
+    <div class="contact-info">
+      <p><i class="fas fa-phone"></i> <a href="tel:+966123456789">+966 12 345 6789</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@aqarak.com">info@aqarak.com</a></p>
+      <p><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=Riyadh">الرياض، المملكة</a></p>
+    </div>
+    <div class="contact-form">
+      <form id="contactForm">
+        <input type="text" placeholder="الاسم" required>
+        <input type="email" placeholder="البريد الإلكتروني" required>
+        <textarea rows="5" placeholder="الرسالة" required></textarea>
+        <button type="submit" class="btn btn-primary">إرسال</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <h3>عن عقارك</h3>
+      <p>نحن منصة شاملة لبيع وشراء العقارات والمنتجات والخدمات ذات الصلة. نعمل منذ عام 2010 ونتمتع بثقة العملاء.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>روابط سريعة</h3>
+      <ul>
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#properties">العقارات</a></li>
+        <li><a href="#pricing">الباقات</a></li>
+        <li><a href="#app">الخدمات</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>النشرة البريدية</h3>
+      <p class="newsletter-text">اشترك في نشرتنا البريدية لتصلك آخر العروض والعقارات الجديدة</p>
+      <form id="newsletterForm">
+        <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+        <button type="submit" class="btn btn-primary">اشترك الآن</button>
+      </form>
+    </div>
+  </div>
+  <div class="copyright">جميع الحقوق محفوظة 2023 عقارك</div>
+</footer>
+
+<!-- Modals -->
+<div class="modal" id="loginModal"><div class="modal-content"><span class="close" onclick="closeModal('loginModal')">&times;</span><h3>تسجيل الدخول</h3><input type="email" placeholder="البريد الإلكتروني"><input type="password" placeholder="كلمة المرور"><button class="btn btn-primary">دخول</button></div></div>
+<div class="modal" id="registerModal"><div class="modal-content"><span class="close" onclick="closeModal('registerModal')">&times;</span><h3>إنشاء حساب</h3><input type="text" placeholder="الاسم"><input type="email" placeholder="البريد الإلكتروني"><input type="password" placeholder="كلمة المرور"><button class="btn btn-primary">تسجيل</button></div></div>
+
+<!-- Back to top -->
+<button id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Search function
+function searchProperty(){
+  let val = document.getElementById("searchInput").value;
+  if(val.trim()!==""){window.location.href="#properties";}
+}
+// Login/Register Modals
+document.getElementById("loginBtn").onclick=()=>{document.getElementById("loginModal").style.display="flex";}
+document.getElementById("registerBtn").onclick=()=>{document.getElementById("registerModal").style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
+// Contact form
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();alert("تم إرسال رسالتك بنجاح!");this.reset();
+});
+// Newsletter form
+document.getElementById("newsletterForm").addEventListener("submit",function(e){
+  e.preventDefault();alert("تم الاشتراك بنجاح!");this.reset();
+});
+// Back to top
+let btn=document.getElementById("backToTop");
+window.onscroll=()=>{if(document.body.scrollTop>200||document.documentElement.scrollTop>200){btn.style.display="block";}else{btn.style.display="none";}};
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+// اختر الباقة
+document.querySelectorAll(".choose-plan").forEach(btn=>{
+  btn.addEventListener("click",function(){
+    alert("تم اختيار الباقه بنجتح");
+  });
+});
+</script>
+</body>
+</html>
